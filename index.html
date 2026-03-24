@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geoportal Web SIG - Yessica Gutiérrez</title>
+  <style>
+    :root{
+      --bg:#081224;--panel:#0f1c33;--panel2:#132544;--line:#29476e;--text:#eef5ff;--muted:#bfd1ea;--accent:#5cc8ff;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#06101f,#09182f 60%,#0a1a34);color:var(--text)}
+    .container{width:min(1100px,calc(100% - 24px));margin:auto}
+    header{position:sticky;top:0;background:rgba(6,16,31,.9);backdrop-filter:blur(8px);border-bottom:1px solid #1e3658;z-index:10}
+    .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+    .brand{font-weight:700;font-size:1.1rem}
+    nav a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:999px}
+    nav a:hover{background:#12325d}
+    section{padding:28px 0}
+    .hero,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+    .hero{padding:28px}
+    h1,h2,h3{margin:0 0 12px} p{color:var(--muted);line-height:1.6}
+    .btns,.grid-2,.grid-3,.toolbar{display:flex;gap:12px;flex-wrap:wrap}
+    .grid-2{display:grid;grid-template-columns:360px 1fr;align-items:start}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr)}
+    .card{padding:18px}
+    .btn{display:inline-block;text-decoration:none;border:none;cursor:pointer;padding:11px 14px;border-radius:12px;font-weight:700;color:#03101d;background:linear-gradient(135deg,#8ee4ff,#5cc8ff)}
+    .btn.secondary{background:#17345d;color:var(--text);border:1px solid #2c527d}
+    .btn.download{width:100%;text-align:center}
+    iframe,.pdf-frame{width:100%;border:0;border-radius:14px;background:#fff}
+    .pdf-frame{height:760px}.map-frame{height:620px}.preview-frame{height:560px}.img-preview{width:100%;min-height:560px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid #cfd8e3}
+    .note{padding:12px 14px;border-radius:12px;background:#11284a;border:1px solid #2c527d;color:#d8ebff;font-size:.95rem}
+    .small{font-size:.92rem}
+    label{display:block;font-weight:700;margin-bottom:6px} input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2c527d;background:#0b1830;color:var(--text)}
+    textarea{min-height:140px;resize:vertical}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .download-card h3{margin-bottom:8px}.download-card .toolbar{margin-top:10px}
+    .section-title{margin-bottom:14px}
+    @media (max-width:900px){.grid-2,.grid-3,.form-grid{grid-template-columns:1fr}.pdf-frame{height:560px}.map-frame,.preview-frame,.img-preview{height:480px;min-height:480px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand">Geoportal Web SIG - Yessica Gutiérrez</div>
+    <nav>
+      <a href="#cv">CV</a>
+      <a href="#wms">WMS</a>
+      <a href="#descargas">Descargas</a>
+      <a href="#visor">Visor</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <div class="hero">
+      <h1>Geoportal básico y funcional</h1>
+      <p>Esta versión está hecha para que se vea y funcione de forma más simple: integra tu CV en PDF, botones para cambiar la vista WMS, descargas directas en Shapefile, KML y GML, un visor web usando la salida OpenLayers del propio GeoServer y un formulario de contacto por correo.</p>
+      <div class="btns">
+        <a class="btn" href="#visor">Abrir visor</a>
+        <a class="btn secondary" href="cv-yessica-gutierrez.pdf" target="_blank" rel="noopener">Abrir CV en PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="cv">
+    <div class="section-title">
+      <h2>Curriculum Vitae</h2>
+      <p>Tu hoja de vida se muestra dentro de la página y también queda disponible para abrirla o descargarla.</p>
+    </div>
+    <div class="card">
+      <iframe class="pdf-frame" src="cv-yessica-gutierrez.pdf" title="Curriculum Vitae"></iframe>
+      <div class="toolbar" style="margin-top:12px;">
+        <a class="btn" href="cv-yessica-gutierrez.pdf" target="_blank" rel="noopener">Abrir PDF</a>
+        <a class="btn secondary" href="cv-yessica-gutierrez.pdf" download>Descargar PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="wms">
+    <div class="section-title">
+      <h2>Visualización WMS</h2>
+      <p>Los botones cambian la imagen mostrada usando peticiones directas GetMap del GeoServer.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Capas disponibles</h3>
+        <div class="btns" id="previewButtons"></div>
+        <div class="note" style="margin-top:12px;">Capas configuradas: <b>Composic_Gutierrez</b>, <b>Capital2</b>, <b>Glaciares</b> y <b>Vias</b>.</div>
+      </div>
+      <div class="card">
+        <h3 id="previewTitle">Vista previa: Composición general</h3>
+        <img id="previewImage" class="img-preview" alt="Vista previa WMS">
+      </div>
+    </div>
+  </section>
+
+  <section id="descargas">
+    <div class="section-title">
+      <h2>Descarga de capas</h2>
+      <p>Descarga directa de las tres capas en los formatos solicitados.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card download-card">
+        <h3>Capital provincial</h3>
+        <p class="small">Capa: <b>gutierrez:Capital2</b></p>
+        <div class="toolbar">
+          <a class="btn download" href="https://geoserver.idesinde.com:8443/geoserver/gutierrez/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gutierrez%3ACapital2&maxFeatures=50&outputFormat=SHAPE-ZIP" target="_blank" rel="noopener">Shapefile</a>
+          <a class="btn secondary download" href="https://geoserver.idesinde.com:8443/geoserver/gutierrez/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gutierrez%3ACapital2&maxFeatures=50&outputFormat=application%2Fvnd.google-earth.kml%2Bxml" target="_blank" rel="noopener">KML</a>
+          <a class="btn secondary download" href="https://geoserver.idesinde.com:8443/geoserver/gutierrez/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gutierrez%3ACapital2&maxFeatures=50&outputFormat=application%2Fgml%2Bxml%3B%20version%3D3.2" target="_blank" rel="noopener">GML</a>
+        </div>
+      </div>
+      <div class="card download-card">
+        <h3>Glaciares</h3>
+        <p class="small">Capa: <b>gutierrez:Glaciares</b></p>
+        <div class="toolbar">
+          <a class="btn download" href="https://geoserver.idesinde.com:8443/geoserver/gutierrez/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gutierrez%3AGlaciares&maxFeatures=50&outputFormat=SHAPE-ZIP" target="_blank" rel="noopener">Shapefile</a>
+          <a class="btn secondary download" href="https://geoserver.idesinde.com:8443/geoserver/gutierrez/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gutierrez%3AGlaciares&maxFeatures=50&outputFormat=application%2Fvnd.google-earth.kml%2Bxml" target="_blank" rel="noopener">KML</a>
+          <a class="btn secondary download" href="https://geoserver.idesinde.com:8443/geoserver/gutierrez/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gutierrez%3AGlaciares&maxFeatures=50&outputFormat=application%2Fgml%2Bxml%3B%20version%3D3.2" target="_blank" rel="noopener">GML</a>
+        </div>
+      </div>
+      <div class="card download-card">
+        <h3>Vías</h3>
+        <p class="small">Capa: <b>gutierrez:Vias</b></p>
+        <div class="toolbar">
+          <a class="btn download" href="https://geoserver.idesinde.com:8443/geoserver/gutierrez/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gutierrez%3AVias&maxFeatures=50&outputFormat=SHAPE-ZIP" target="_blank" rel="noopener">Shapefile</a>
+          <a class="btn secondary download" href="https://geoserver.idesinde.com:8443/geoserver/gutierrez/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gutierrez%3AVias&maxFeatures=50&outputFormat=application%2Fvnd.google-earth.kml%2Bxml" target="_blank" rel="noopener">KML</a>
+          <a class="btn secondary download" href="https://geoserver.idesinde.com:8443/geoserver/gutierrez/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=gutierrez%3AVias&maxFeatures=50&outputFormat=application%2Fgml%2Bxml%3B%20version%3D3.2" target="_blank" rel="noopener">GML</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visor">
+    <div class="section-title">
+      <h2>Visor interactivo</h2>
+      <p>Para asegurar que sí cargue, aquí se usa la salida <b>application/openlayers</b> del propio GeoServer. Eso hace que el mapa se abra con el visor generado por el servicio.</p>
+    </div>
+    <div class="card">
+      <div class="btns" id="viewerButtons" style="margin-bottom:12px;"></div>
+      <iframe id="viewerFrame" class="map-frame" title="Visor cartográfico"></iframe>
+      <div class="note" style="margin-top:12px;">Si una capa no se ve, el problema ya no estaría en el HTML sino en la publicación del servicio, el certificado HTTPS del GeoServer o la accesibilidad del servidor desde tu red.</div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="section-title">
+      <h2>Contacto</h2>
+      <p>El formulario abre automáticamente el cliente de correo del usuario.</p>
+    </div>
+    <div class="card">
+      <form id="contactForm">
+        <div class="form-grid">
+          <div>
+            <label for="nombre">Nombre</label>
+            <input id="nombre" required>
+          </div>
+          <div>
+            <label for="correo">Correo</label>
+            <input id="correo" type="email" required>
+          </div>
+        </div>
+        <div>
+          <label for="asunto">Asunto</label>
+          <input id="asunto" required>
+        </div>
+        <div>
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" required></textarea>
+        </div>
+        <div class="toolbar">
+          <button class="btn" type="submit">Enviar correo</button>
+          <span class="small" style="color:var(--muted)">Destino: jhessykha.gq@gmail.com</span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+const cfg = {
+  email: 'jhessykha.gq@gmail.com',
+  bbox: '-78.2355309317245,-10.140953596959575,-76.94201220099995,-8.205216224999958',
+  srs: 'EPSG:4326',
+  layers: [
+    {title:'Composición general', name:'gutierrez:Composic_Gutierrez'},
+    {title:'Capital provincial', name:'gutierrez:Capital2'},
+    {title:'Glaciares', name:'gutierrez:Glaciares'},
+    {title:'Vías', name:'gutierrez:Vias'}
+  ]
+};
+function getMapUrl(layer){
+  return 'https://geoserver.idesinde.com:8443/geoserver/gutierrez/wms?service=WMS&version=1.1.0&request=GetMap&layers=' + encodeURIComponent(layer) + '&bbox=' + cfg.bbox + '&width=900&height=560&srs=' + encodeURIComponent(cfg.srs) + '&styles=&format=image/png&transparent=true';
+}
+function getViewerUrl(layer){
+  return 'https://geoserver.idesinde.com:8443/geoserver/gutierrez/wms?service=WMS&version=1.1.0&request=GetMap&layers=' + encodeURIComponent(layer) + '&bbox=' + cfg.bbox + '&width=900&height=620&srs=' + encodeURIComponent(cfg.srs) + '&styles=&format=application/openlayers';
+}
+const previewImage = document.getElementById('previewImage');
+const previewTitle = document.getElementById('previewTitle');
+const viewerFrame = document.getElementById('viewerFrame');
+const previewButtons = document.getElementById('previewButtons');
+const viewerButtons = document.getElementById('viewerButtons');
+function setPreview(layer){ previewTitle.textContent = 'Vista previa: ' + layer.title; previewImage.src = getMapUrl(layer.name); }
+function setViewer(layer){ viewerFrame.src = getViewerUrl(layer.name); }
+cfg.layers.forEach((layer, i) => {
+  const b1 = document.createElement('button'); b1.type='button'; b1.className = 'btn' + (i ? ' secondary' : ''); b1.textContent = layer.title; b1.onclick=()=>setPreview(layer); previewButtons.appendChild(b1);
+  const b2 = document.createElement('button'); b2.type='button'; b2.className = 'btn' + (i ? ' secondary' : ''); b2.textContent = layer.title; b2.onclick=()=>setViewer(layer); viewerButtons.appendChild(b2);
+});
+setPreview(cfg.layers[0]);
+setViewer(cfg.layers[0]);
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const nombre = document.getElementById('nombre').value.trim();
+  const correo = document.getElementById('correo').value.trim();
+  const asunto = encodeURIComponent(document.getElementById('asunto').value.trim());
+  const mensaje = encodeURIComponent('Nombre: ' + nombre + '\nCorreo: ' + correo + '\n\n' + document.getElementById('mensaje').value.trim());
+  location.href = 'mailto:' + cfg.email + '?subject=' + asunto + '&body=' + mensaje;
+});
+</script>
+</body>
+</html>
